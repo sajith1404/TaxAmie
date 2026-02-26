@@ -3,136 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaxAmie - Indian Income Tax Calculator</title>
+    <title>TaxAmie - Professional Tax Planner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        .hidden-regime { display: none; }
+        .hidden-section { display: none; }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-50 min-h-screen py-10 px-4">
 
-    <div class="bg-white shadow-xl rounded-2xl w-full max-w-2xl p-8 border border-gray-100">
-        <header class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-blue-600">TaxAmie</h1>
-            <p class="text-gray-500">FY 2025-26 Tax Planning Assistant</p>
-        </header>
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden border border-slate-200">
+        <div class="bg-blue-600 p-8 text-white text-center">
+            <h1 class="text-4xl font-black tracking-tight">TaxAmie 2.0</h1>
+            <p class="mt-2 opacity-90 font-medium">Comprehensive Income Tax Planner | FY 2025-26</p>
+        </div>
 
-        <form id="taxForm" class="space-y-6">
-            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form id="taxForm" class="p-8 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-100 p-6 rounded-2xl">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Annual Gross Salary</label>
-                    <input type="number" id="grossSalary" placeholder="e.g. 1200000" required
-                        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none transition">
+                    <h3 class="font-bold text-slate-800">Select Tax Regime</h3>
+                    <p class="text-sm text-slate-500">New is now the default for FY 25-26</p>
                 </div>
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Select Tax Regime</label>
-                    <select id="regimeToggle" class="w-full px-4 py-2 border rounded-lg bg-white focus:ring-2 focus:ring-blue-400 outline-none cursor-pointer">
-                        <option value="new">New Tax Regime (Default)</option>
-                        <option value="old">Old Tax Regime</option>
-                    </select>
+                <select id="regimeToggle" class="px-6 py-3 rounded-xl border-2 border-blue-200 font-bold text-blue-700 outline-none focus:border-blue-500 transition-all">
+                    <option value="new">New Tax Regime (Lower Rates)</option>
+                    <option value="old">Old Tax Regime (Exemptions)</option>
+                </select>
+            </div>
+
+            <section>
+                <h2 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                    <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                    Income Details (Annual)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">Basic Salary + DA</label>
+                        <input type="number" id="basicSalary" placeholder="Required for HRA/NPS" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">Total Gross Salary</label>
+                        <input type="number" id="grossSalary" placeholder="Total CTC minus Bonus" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-400 outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">Income from Other Sources</label>
+                        <input type="number" id="otherIncome" placeholder="Interest, Dividends, etc." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
                 </div>
             </section>
 
-            <hr class="border-gray-100">
-
-            <div id="newRegimeFields" class="space-y-4">
-                <div class="bg-blue-50 p-4 rounded-lg">
-                    <p class="text-xs text-blue-600 font-bold uppercase tracking-wide mb-2">New Regime Benefits</p>
-                    <div class="flex justify-between text-sm text-gray-700">
-                        <span>Standard Deduction:</span>
-                        <span class="font-mono font-bold">₹ 75,000</span>
-                    </div>
+            <div id="newRegimeSection" class="space-y-6">
+                <div class="bg-blue-50 p-6 rounded-2xl border-l-4 border-blue-500">
+                    <h4 class="text-blue-800 font-bold mb-2">New Regime Benefits Applied:</h4>
+                    <ul class="text-sm text-blue-700 space-y-1 list-disc list-inside">
+                        <li>Standard Deduction: <b>₹75,000</b> (Auto-calculated)</li>
+                        <li>Tax Rebate (87A): Nil tax up to <b>₹12 Lakh</b> taxable income.</li>
+                    </ul>
                 </div>
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">Employer NPS Contribution (80CCD 2)</label>
-                    <input type="number" id="npsEmployerNew" placeholder="Up to 14% of Basic" 
-                        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
-                    <p class="text-[10px] text-gray-400 mt-1">*Only Employer NPS is allowed in New Regime.</p>
-                </div>
-            </div>
-
-            <div id="oldRegimeFields" class="hidden-regime space-y-4">
-                <div class="bg-orange-50 p-4 rounded-lg mb-4">
-                    <p class="text-xs text-orange-600 font-bold uppercase tracking-wide mb-2">Old Regime Deductions</p>
-                    <div class="flex justify-between text-sm text-gray-700 mb-2">
-                        <span>Standard Deduction:</span>
-                        <span class="font-mono font-bold">₹ 50,000</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-6">
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Section 80C</label>
-                        <input type="number" id="sec80C" placeholder="Max 1.5 Lakh (EPF, LIC, PPF)" 
-                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-orange-400 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Section 80D</label>
-                        <input type="number" id="sec80D" placeholder="Medical Insurance" 
-                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-orange-400 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">HRA Exemption</label>
-                        <input type="number" id="hraExemption" placeholder="Calculated HRA" 
-                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-orange-400 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Home Loan Int. (Sec 24b)</label>
-                        <input type="number" id="homeLoanInt" placeholder="Max 2 Lakh" 
-                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-orange-400 outline-none">
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">Employer NPS Contribution (80CCD 2)</label>
+                        <input type="number" id="npsEmployerNew" placeholder="Up to 14% of Basic" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-400 outline-none">
                     </div>
                 </div>
             </div>
 
-            <button type="submit" 
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-lg transform active:scale-95 transition">
-                Calculate My Tax
+            <div id="oldRegimeSection" class="hidden-section space-y-10">
+                
+                <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100">
+                    <h3 class="font-bold text-orange-800 mb-4">HRA & Housing (Section 10(13A) / 24b)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="number" id="hraReceived" placeholder="Annual HRA Received" class="px-4 py-2 border rounded-lg">
+                        <input type="number" id="rentPaid" placeholder="Annual Rent Paid" class="px-4 py-2 border rounded-lg">
+                        <select id="cityType" class="px-4 py-2 border rounded-lg bg-white">
+                            <option value="metro">Metro City (50% Basic)</option>
+                            <option value="nonmetro">Non-Metro (40% Basic)</option>
+                        </select>
+                        <input type="number" id="homeLoanInt" placeholder="Home Loan Interest (Max 2L)" class="px-4 py-2 border rounded-lg">
+                    </div>
+                </div>
+
+                <section>
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center">Section 80C Break-up <span class="ml-2 text-xs font-normal text-slate-400">(Total Max: 1.5 Lakh)</span></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-400">EPF/VPF</label>
+                            <input type="number" id="epf" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-400">PPF</label>
+                            <input type="number" id="ppf" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-400">Life Insurance</label>
+                            <input type="number" id="lic" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-400">ELSS (Mutual Funds)</label>
+                            <input type="number" id="elss" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-400">School Fees (Tuition)</label>
+                            <input type="number" id="schoolFees" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-400">Home Loan Principal</label>
+                            <input type="number" id="hlPrincipal" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-slate-800">Section 80D (Health)</h3>
+                        <input type="number" id="medSelf" placeholder="Self/Spouse/Children (Max 25k)" class="w-full px-4 py-2 border rounded-lg text-sm">
+                        <input type="number" id="medParents" placeholder="Parents < 60 yrs (Max 25k)" class="w-full px-4 py-2 border rounded-lg text-sm">
+                        <input type="number" id="medParentsSenior" placeholder="Parents > 60 yrs (Max 50k)" class="w-full px-4 py-2 border rounded-lg text-sm">
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-slate-800">NPS (Additional)</h3>
+                        <input type="number" id="nps80CCD1B" placeholder="Self Contribution (Max 50k extra)" class="w-full px-4 py-2 border rounded-lg text-sm">
+                        <input type="number" id="npsEmployerOld" placeholder="Employer Contribution (10% Basic)" class="w-full px-4 py-2 border rounded-lg text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="number" id="lta" placeholder="LTA Exemption (As per bills)" class="px-4 py-2 border rounded-lg text-sm">
+                    <input type="number" id="otherDeductions" placeholder="Other 80G / 80E / Prof Tax" class="px-4 py-2 border rounded-lg text-sm">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-xl transition-all transform active:scale-[0.98]">
+                Calculate Final Tax Liability
             </button>
         </form>
 
-        <div id="resultArea" class="mt-8 hidden">
-            <div class="border-t pt-6 text-center">
-                <h2 class="text-xl font-bold text-gray-800">Estimated Tax Liability</h2>
-                <p id="taxValue" class="text-4xl font-black text-green-600 my-2">₹ 0</p>
-                <p class="text-sm text-gray-400">Detailed breakdown will be sent to your GCP backend.</p>
-            </div>
+        <div id="resultArea" class="hidden bg-slate-900 p-8 text-white rounded-b-3xl text-center">
+            <p class="text-slate-400 uppercase tracking-widest text-xs font-bold mb-2">Estimated Tax Payable</p>
+            <h2 id="taxDisplay" class="text-5xl font-black text-green-400">---</h2>
+            <p class="mt-4 text-sm text-slate-500 italic">Ready to integrate with GCP backend.</p>
         </div>
     </div>
 
     <script>
-        const regimeToggle = document.getElementById('regimeToggle');
-        const newFields = document.getElementById('newRegimeFields');
-        const oldFields = document.getElementById('oldRegimeFields');
+        const regimeSelect = document.getElementById('regimeToggle');
+        const newSection = document.getElementById('newRegimeSection');
+        const oldSection = document.getElementById('oldRegimeSection');
         const taxForm = document.getElementById('taxForm');
         const resultArea = document.getElementById('resultArea');
 
-        // Logic to toggle fields
-        regimeToggle.addEventListener('change', (e) => {
+        regimeSelect.addEventListener('change', (e) => {
             if (e.target.value === 'old') {
-                newFields.classList.add('hidden-regime');
-                oldFields.classList.remove('hidden-regime');
+                newSection.classList.add('hidden-section');
+                oldSection.classList.remove('hidden-section');
             } else {
-                newFields.classList.remove('hidden-regime');
-                oldFields.classList.add('hidden-regime');
+                newSection.classList.remove('hidden-section');
+                oldSection.classList.add('hidden-section');
             }
         });
 
-        // Form Submission (Integration Point)
         taxForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            // Collect data to send to GCP Cloud Function
-            const formData = {
-                regime: regimeToggle.value,
-                gross: document.getElementById('grossSalary').value,
-                // Add other field values here...
-            };
-
-            console.log("Sending to GCP:", formData);
-            
-            // Mocking a result for now
             resultArea.classList.remove('hidden');
-            document.getElementById('taxValue').innerText = "Connecting to Backend...";
+            document.getElementById('taxDisplay').innerText = "Processing...";
+            
+            // Logic to collect all fields will go here in the next step
+            console.log("Data captured. Ready for GCP push.");
         });
     </script>
 </body>
